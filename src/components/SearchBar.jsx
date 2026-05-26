@@ -6,14 +6,14 @@ import { searchMulti, IMG_W300 } from '../api/tmdb';
 import { useDebounce } from '../hooks/useDebounce';
 
 export default function SearchBar({ onClose }) {
-  const [query, setQuery]         = useState('');
-  const [results, setResults]     = useState([]);
-  const [loading, setLoading]     = useState(false);
+  const [query, setQuery]             = useState('');
+  const [results, setResults]         = useState([]);
+  const [loading, setLoading]         = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const debouncedQuery = useDebounce(query, 300);
-  const inputRef   = useRef(null);
-  const containerRef = useRef(null);
-  const navigate   = useNavigate();
+  const inputRef       = useRef(null);
+  const containerRef   = useRef(null);
+  const navigate       = useNavigate();
 
   useEffect(() => {
     if (!debouncedQuery.trim()) { setResults([]); return; }
@@ -54,8 +54,8 @@ export default function SearchBar({ onClose }) {
 
   return (
     <div ref={containerRef} className="relative w-full">
-      <div className="flex items-center gap-2.5 bg-cinema-raised border border-cinema-border
-                      rounded-lg px-3.5 py-2 focus-within:border-white/20 transition-colors">
+      <div className="flex items-center gap-2 sm:gap-2.5 bg-cinema-raised border border-cinema-border
+                      rounded-lg px-3 sm:px-3.5 py-2 focus-within:border-white/20 transition-colors">
         <Search size={14} className="text-cinema-muted shrink-0" strokeWidth={1.8} />
         <input
           ref={inputRef}
@@ -64,10 +64,11 @@ export default function SearchBar({ onClose }) {
           onKeyDown={handleKeyDown}
           placeholder="Search movies & shows..."
           className="flex-1 bg-transparent text-cinema-text placeholder-cinema-muted
-                     text-[0.83rem] outline-none font-body"
+                     text-[0.82rem] outline-none font-body min-w-0"
         />
         {query && (
-          <button onClick={() => setQuery('')} className="text-cinema-muted hover:text-cinema-text transition-colors">
+          <button onClick={() => setQuery('')}
+            className="text-cinema-muted hover:text-cinema-text transition-colors shrink-0">
             <X size={13} />
           </button>
         )}
@@ -81,7 +82,7 @@ export default function SearchBar({ onClose }) {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
             className="absolute top-full mt-1.5 w-full bg-cinema-raised border border-cinema-border
-                       rounded-lg overflow-hidden z-50 shadow-xl shadow-black/50"
+                       rounded-lg overflow-hidden z-50 shadow-xl shadow-black/60"
           >
             {loading ? (
               <div className="px-4 py-3 text-cinema-muted text-xs">Searching...</div>
@@ -92,15 +93,15 @@ export default function SearchBar({ onClose }) {
                 <button
                   key={item.id}
                   onClick={() => goTo(item)}
-                  className={`flex items-center gap-3 w-full px-3.5 py-2.5 text-left transition-colors
+                  className={`flex items-center gap-3 w-full px-3 sm:px-3.5 py-2.5 text-left transition-colors
                     ${i === activeIndex ? 'bg-white/6' : 'hover:bg-white/4'}
                     ${i !== 0 ? 'border-t border-cinema-border/50' : ''}`}
                 >
                   <img src={`${IMG_W300}${item.poster_path}`} alt={title}
                     className="w-7 h-10 object-cover rounded shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-cinema-text text-[0.8rem] font-medium truncate">{title}</p>
-                    <p className="text-cinema-muted text-[0.7rem] mt-0.5">{year}</p>
+                    <p className="text-cinema-text text-[0.78rem] font-medium truncate">{title}</p>
+                    <p className="text-cinema-muted text-[0.68rem] mt-0.5">{year}</p>
                   </div>
                   <div className="text-cinema-muted shrink-0">
                     {item.media_type === 'movie' ? <Film size={12} /> : <Tv size={12} />}

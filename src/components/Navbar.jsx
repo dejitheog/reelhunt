@@ -41,20 +41,19 @@ export default function Navbar() {
         scrolled ? 'navbar-glass' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[60px] flex items-center gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-[60px] flex items-center gap-3 sm:gap-6">
 
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-          {/* Simple geometric mark instead of icon */}
+        <Link to="/" className="flex items-center gap-2 shrink-0 group">
           <div className="w-6 h-6 rounded-sm bg-cinema-amber flex items-center justify-center">
             <span className="text-black font-black text-[11px] leading-none font-body">R</span>
           </div>
-          <span className="font-display font-bold text-[1.15rem] text-cinema-white tracking-tight">
+          <span className="font-display font-bold text-base sm:text-[1.15rem] text-cinema-white tracking-tight">
             Reel<span className="text-cinema-amber">Hunt</span>
           </span>
         </Link>
 
-        {/* Nav links */}
+        {/* Desktop nav links */}
         <nav className="hidden md:flex items-center gap-0.5 ml-2">
           {navLinks.map(({ to, label }) => (
             <NavLink
@@ -63,9 +62,7 @@ export default function Navbar() {
               end={to === '/'}
               className={({ isActive }) =>
                 `px-3.5 py-1.5 rounded-md text-[0.82rem] font-medium tracking-wide transition-all duration-150 ${
-                  isActive
-                    ? 'text-cinema-white bg-white/8'
-                    : 'text-cinema-muted hover:text-cinema-text'
+                  isActive ? 'text-cinema-white bg-white/8' : 'text-cinema-muted hover:text-cinema-text'
                 }`
               }
             >
@@ -76,15 +73,15 @@ export default function Navbar() {
 
         <div className="flex-1" />
 
-        {/* Search */}
+        {/* Desktop search */}
         <AnimatePresence mode="wait">
           {searchOpen ? (
             <motion.div
               key="bar"
-              initial={{ opacity: 0, width: 180 }}
-              animate={{ opacity: 1, width: 360 }}
-              exit={{ opacity: 0, width: 180 }}
-              transition={{ duration: 0.22 }}
+              initial={{ opacity: 0, width: 160 }}
+              animate={{ opacity: 1, width: 320 }}
+              exit={{ opacity: 0, width: 160 }}
+              transition={{ duration: 0.2 }}
               className="hidden md:block overflow-hidden"
             >
               <SearchBar onClose={() => setSearchOpen(false)} />
@@ -102,29 +99,49 @@ export default function Navbar() {
           )}
         </AnimatePresence>
 
-        {/* Favourites */}
-        <Link
-          to="/favourites"
-          className="relative p-2 text-cinema-muted hover:text-cinema-text transition-colors"
-        >
+        {/* Favourites — always visible */}
+        <Link to="/favourites" className="relative p-2 text-cinema-muted hover:text-cinema-text transition-colors">
           <Heart size={17} strokeWidth={1.8} />
           {favourites.length > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] bg-cinema-amber text-black text-[9px] font-bold rounded-full flex items-center justify-center px-0.5">
+            <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] bg-cinema-amber text-black
+                             text-[9px] font-bold rounded-full flex items-center justify-center px-0.5">
               {favourites.length}
             </span>
           )}
         </Link>
 
-        {/* Mobile toggle */}
+        {/* Mobile search button */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => { setSearchOpen(!searchOpen); setMobileOpen(false); }}
+          className="md:hidden p-2 text-cinema-muted hover:text-cinema-text transition-colors"
+        >
+          <Search size={17} strokeWidth={1.8} />
+        </button>
+
+        {/* Mobile hamburger */}
+        <button
+          onClick={() => { setMobileOpen(!mobileOpen); setSearchOpen(false); }}
           className="md:hidden p-1.5 text-cinema-muted hover:text-cinema-text transition-colors"
         >
           {mobileOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile search bar (full width) */}
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden navbar-glass border-t border-white/5 px-4 py-3"
+          >
+            <SearchBar onClose={() => setSearchOpen(false)} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile nav menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -133,28 +150,23 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden navbar-glass border-t border-white/5 overflow-hidden"
           >
-            <div className="px-5 py-4 space-y-1">
-              <div className="mb-4">
-                <SearchBar onClose={() => setMobileOpen(false)} />
-              </div>
+            <nav className="px-4 py-3 flex flex-col gap-0.5">
               {navLinks.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all ${
-                      isActive
-                        ? 'text-cinema-white bg-white/8'
-                        : 'text-cinema-muted hover:text-cinema-text'
+                    `flex items-center gap-3 px-3 py-3 rounded-md text-[0.88rem] font-medium transition-all ${
+                      isActive ? 'text-cinema-white bg-white/8' : 'text-cinema-muted hover:text-cinema-text'
                     }`
                   }
                 >
-                  <Icon size={15} strokeWidth={1.8} />
+                  <Icon size={16} strokeWidth={1.8} />
                   {label}
                 </NavLink>
               ))}
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
